@@ -1,0 +1,252 @@
+/* =========================================================
+   BYKEE styles
+   Tip: change the colours below and the whole site updates!
+   ========================================================= */
+:root {
+  --orange: #ff7a00;   /* main brand colour */
+  --navy: #14213d;     /* dark colour for text and backgrounds */
+  --light: #f5f7fb;    /* light grey background */
+  --white: #ffffff;
+  --radius: 14px;      /* how round the corners are */
+}
+
+/* Reset some default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; } /* smooth scrolling when clicking menu links */
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--white);
+  padding: 12px 26px;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+.btn:hover { background: #e56d00; transform: translateY(-2px); }
+.btn-small { padding: 8px 18px; }
+.btn-full  { width: 100%; margin-top: 16px; }
+
+/* ---------- Navigation bar ---------- */
+.navbar {
+  position: sticky;   /* stays at the top while you scroll */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 6%;
+  background: var(--white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.brand-logo { width: 54px; height: auto; }
+
+.nav-links { display: flex; align-items: center; gap: 28px; font-weight: 500; }
+.nav-links a:not(.btn):hover { color: var(--orange); }
+
+.menu-toggle {
+  display: none;      /* hidden on big screens */
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+/* ---------- Hero section ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 80px 6%;
+  background: linear-gradient(135deg, var(--navy) 0%, #24365f 100%);
+  color: var(--white);
+}
+
+.hero-text { max-width: 520px; }
+.hero-text h1 { font-size: 3rem; line-height: 1.2; margin-bottom: 18px; }
+.hero-text p  { font-size: 1.15rem; opacity: 0.85; }
+.highlight    { color: var(--orange); }
+
+/* Booking card */
+.booking-card {
+  background: var(--white);
+  color: var(--navy);
+  padding: 30px;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+.booking-card h2 { margin-bottom: 14px; }
+
+.booking-card label,
+.booking-card .label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+
+.booking-card input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #e3e7ef;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.booking-card input:focus { outline: none; border-color: var(--orange); }
+
+.ride-choices { display: flex; gap: 10px; }
+
+.ride-choice {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  background: var(--light);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.ride-choice strong { font-size: 0.9rem; }
+.ride-choice small  { font-size: 0.75rem; color: #6b7280; }
+.ride-choice.active { border-color: var(--orange); background: #fff4ea; } /* the selected ride */
+
+.fare-result { margin-top: 14px; font-weight: 600; text-align: center; }
+
+/* ---------- General sections ---------- */
+.section { padding: 80px 6%; text-align: center; }
+.section-alt { background: var(--light); }
+.section-title { font-size: 2.2rem; margin-bottom: 40px; }
+
+/* Ride option cards */
+.cards { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.card {
+  flex: 1 1 260px;
+  max-width: 340px;
+  padding: 30px;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-6px); }
+.card-icon { font-size: 2.8rem; margin-bottom: 10px; }
+.card h3 { margin-bottom: 8px; }
+
+/* How-it-works steps */
+.steps { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+.step { flex: 1 1 220px; max-width: 300px; }
+.step span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Become-a-driver section */
+.drive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  text-align: left;
+}
+.drive-text { max-width: 520px; }
+.drive-text h2 { font-size: 2.2rem; margin-bottom: 14px; }
+.drive-text p  { margin-bottom: 24px; color: #4b5563; }
+.drive-image   { width: 320px; max-width: 100%; }
+
+/* Download-the-app section */
+.app { background: var(--orange); color: var(--white); }
+.app .section-title { margin-bottom: 12px; }
+.store-buttons { margin-top: 28px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.store-btn {
+  background: var(--navy);
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.store-btn:hover { opacity: 0.9; }
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--navy);
+  color: var(--white);
+  padding: 40px 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.footer .brand-logo { background: var(--white); border-radius: 8px; padding: 4px; }
+.footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.footer-links a:hover { color: var(--orange); }
+.footer p { opacity: 0.7; font-size: 0.9rem; }
+
+/* =========================================================
+   PHONE / SMALL SCREEN LAYOUT
+   Everything inside here only applies when the screen is 800px wide or less
+   ========================================================= */
+@media (max-width: 800px) {
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;               /* hidden until the ☰ button is clicked */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--white);
+    padding: 20px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+  .nav-links.open { display: flex; } /* script.js adds the "open" class */
+
+  .hero, .drive { flex-direction: column; text-align: center; }
+  .hero-text h1 { font-size: 2.2rem; }
+  .section-title, .drive-text h2 { font-size: 1.8rem; }
+}

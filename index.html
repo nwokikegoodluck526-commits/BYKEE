@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page settings -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BYKEE – Fast Bike & Keke Rides</title>
+
+  <!-- The little icon in the browser tab -->
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+
+  <!-- A free Google font for nicer text -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Our own styles live in style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <img src="logo.svg" alt="BYKEE logo" class="brand-logo">
+      <span>BYKEE</span>
+    </a>
+
+    <!-- Hamburger button: only shows on small (phone) screens -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#rides">Ride</a>
+      <a href="#how">How it works</a>
+      <a href="#drive">Drive</a>
+      <a href="#app">Get the app</a>
+      <a href="#book" class="btn btn-small">Book now</a>
+    </nav>
+  </header>
+
+  <!-- ===================== HERO (TOP) SECTION ===================== -->
+  <section class="hero" id="book">
+    <div class="hero-text">
+      <h1>Beat the traffic.<br><span class="highlight">Ride with BYKEE.</span></h1>
+      <p>Quick, affordable bike and keke rides around your city — booked in seconds.</p>
+    </div>
+
+    <!-- Booking card -->
+    <form class="booking-card" id="bookingForm">
+      <h2>Where to?</h2>
+
+      <label for="pickup">Pickup</label>
+      <input type="text" id="pickup" placeholder="Enter pickup location" required>
+
+      <label for="destination">Destination</label>
+      <input type="text" id="destination" placeholder="Where are you going?" required>
+
+      <p class="label">Choose a ride</p>
+      <!-- Each ride option. "data-rate" is the price per km used by script.js -->
+      <div class="ride-choices">
+        <button type="button" class="ride-choice active" data-rate="150" data-name="Bike">
+          🏍️ <strong>Bike</strong><small>1 seat</small>
+        </button>
+        <button type="button" class="ride-choice" data-rate="200" data-name="Keke">
+          🛺 <strong>Keke</strong><small>3 seats</small>
+        </button>
+        <button type="button" class="ride-choice" data-rate="350" data-name="Car">
+          🚗 <strong>Car</strong><small>4 seats</small>
+        </button>
+      </div>
+
+      <button type="submit" class="btn btn-full">See price</button>
+
+      <!-- The fare estimate appears here after you click the button -->
+      <p class="fare-result" id="fareResult"></p>
+    </form>
+  </section>
+
+  <!-- ===================== RIDE OPTIONS ===================== -->
+  <section class="section" id="rides">
+    <h2 class="section-title">A ride for every trip</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🏍️</div>
+        <h3>BYKEE Bike</h3>
+        <p>The fastest way through traffic for solo trips. Helmet provided.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛺</div>
+        <h3>BYKEE Keke</h3>
+        <p>Cheap, comfy tricycle rides for up to 3 people. Great for short hops.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>BYKEE Send</h3>
+        <p>Need a package delivered? A rider will pick it up and drop it off fast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="section section-alt" id="how">
+    <h2 class="section-title">How it works</h2>
+    <div class="steps">
+      <div class="step"><span>1</span><h3>Set your trip</h3><p>Enter where you are and where you want to go.</p></div>
+      <div class="step"><span>2</span><h3>Pick your ride</h3><p>Choose a bike, keke or car and see the price upfront.</p></div>
+      <div class="step"><span>3</span><h3>Hop on</h3><p>Your rider arrives in minutes. Pay with cash or card.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== BECOME A DRIVER ===================== -->
+  <section class="section drive" id="drive">
+    <div class="drive-text">
+      <h2>Earn money with your bike or keke</h2>
+      <p>Drive with BYKEE on your own schedule. Keep more of what you earn and get paid weekly.</p>
+      <a href="#" class="btn">Sign up to drive</a>
+    </div>
+    <img src="logo.svg" alt="BYKEE vehicle" class="drive-image">
+  </section>
+
+  <!-- ===================== DOWNLOAD THE APP ===================== -->
+  <section class="section app" id="app">
+    <h2 class="section-title">Get the BYKEE app</h2>
+    <p>Book rides, track your rider live and pay easily — all from your phone.</p>
+    <div class="store-buttons">
+      <a href="#" class="store-btn"> App Store</a>
+      <a href="#" class="store-btn">▶ Google Play</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="brand">
+      <img src="logo.svg" alt="BYKEE logo" class="brand-logo">
+      <span>BYKEE</span>
+    </div>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Safety</a>
+      <a href="#">Help</a>
+      <a href="#">Terms</a>
+    </div>
+    <!-- The year is filled in automatically by script.js -->
+    <p>© <span id="year"></span> BYKEE. All rights reserved.</p>
+  </footer>
+
+  <!-- Our JavaScript goes last so the page loads first -->
+  <script src="script.js"></script>
+</body>
+</html>
